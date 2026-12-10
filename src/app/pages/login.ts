@@ -36,7 +36,7 @@ import { Store } from '../core/store.service';
 
           <button class="btn-dark w-full py-3" (click)="teacher()">دخول المدرس</button>
           <p class="mt-3 text-center text-[11px] leading-5 text-stone-500">
-            نسخة تجريبية · بيانات دخول الطالب للتجربة: 01099887766 والكود 7G8H9I
+            نسخة تجريبية · دخول الطالب للتجربة: <span dir="ltr" class="font-bold">01099887766</span> — الكود <span dir="ltr" class="font-bold">7G8H9I</span>
           </p>
         </div>
       </div>

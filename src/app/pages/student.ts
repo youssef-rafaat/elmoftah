@@ -151,10 +151,13 @@ type View = 'home' | 'lesson' | 'results';
                       <div class="mt-3 grid gap-2 sm:grid-cols-2">
                         @for (c of q.choices; track $index; let ci = $index) {
                           <button
-                            class="rounded-xl border px-3 py-2 text-right text-xs font-semibold transition"
+                            class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-right text-xs font-semibold transition"
                             [class]="answers()[i] === ci ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'"
                             (click)="pick(i, ci)">
-                            {{ c }}
+                            <span class="grid h-4 w-4 shrink-0 place-items-center rounded-full border-2" [class]="answers()[i] === ci ? 'border-brand-500 bg-brand-500 text-white' : 'border-stone-300'">
+                              @if (answers()[i] === ci) { <span class="text-[9px] leading-none">✓</span> }
+                            </span>
+                            <span class="flex-1">{{ c }}</span>
                           </button>
                         }
                       </div>
