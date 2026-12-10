@@ -91,11 +91,19 @@ const blankQuestion = (): Question => ({ id: uid('q'), text: '', choices: ['', '
             <div class="border-b border-stone-100 px-4 py-3 text-xs font-extrabold text-stone-700">معاينة الفيديو</div>
             <div class="aspect-video bg-stone-900">
               @if (draft.youtubeId) {
-                <iframe class="h-full w-full" [src]="previewUrl()" frameborder="0" allowfullscreen title="preview"></iframe>
+                <div class="relative h-full w-full">
+                  <img [src]="thumb(draft.youtubeId)" alt="" class="h-full w-full object-cover opacity-90" />
+                  <span class="absolute inset-0 grid place-items-center">
+                    <span class="grid h-11 w-11 place-items-center rounded-full bg-white/95 text-brand-600 shadow-lg">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                  </span>
+                </div>
               } @else {
                 <div class="grid h-full place-items-center text-[11px] text-stone-400">حط لينك يوتيوب</div>
               }
             </div>
+            <div class="px-4 py-2 text-[11px] leading-5 text-stone-500">الطالب بيتفرج على الفيديو جوّا المنصة.</div>
           </div>
         </div>
 
