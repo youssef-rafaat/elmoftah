@@ -133,6 +133,10 @@ export class TeacherPage {
   private router = inject(Router);
   tab = signal<Tab>('dash');
 
+  constructor() {
+    if (this.store.session()?.role !== 'teacher') this.router.navigateByUrl('/login');
+  }
+
   tabs: { k: Tab; l: string; i: string }[] = [
     { k: 'dash', l: 'الرئيسية', i: '📊' },
     { k: 'lessons', l: 'الدروس', i: '🎬' },

@@ -214,6 +214,12 @@ export class StudentPage {
   answers = signal<number[]>([]);
   student = this.store.currentStudent;
 
+  constructor() {
+    if (this.store.session()?.role !== 'student' || !this.store.currentStudent()) {
+      this.router.navigateByUrl('/login');
+    }
+  }
+
   tabs = [
     { k: 'quiz' as const, l: 'الاختبار' },
     { k: 'homework' as const, l: 'الواجب' },
