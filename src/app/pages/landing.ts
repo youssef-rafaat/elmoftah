@@ -7,14 +7,21 @@ import { ThemeToggle } from '../shared/theme-toggle';
   imports: [RouterLink, ThemeToggle],
   template: `
     <div class="min-h-screen bg-[#fbfaf8]">
-      <header class="sticky top-0 z-30 border-b border-stone-200/70 bg-[#fbfaf8]/85 backdrop-blur">
-        <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
+      <header class="sticky top-0 z-40 border-b border-stone-200/70 bg-[#fbfaf8]/85 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <a routerLink="/" class="flex items-center gap-2.5">
             <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white shadow-sm shadow-brand-500/30">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 4l4 4"/></svg>
             </span>
             <span class="text-lg font-extrabold tracking-tight">المفتاح</span>
           </a>
+
+          <nav class="hidden items-center gap-6 text-[13px] font-bold text-stone-600 md:flex">
+            @for (n of nav; track n.h) {
+              <a [href]="n.h" class="transition hover:text-brand-600">{{ n.l }}</a>
+            }
+          </nav>
+
           <div class="flex items-center gap-2">
             <app-theme-toggle />
             <a routerLink="/login" class="btn-primary">دخول الطلاب</a>
@@ -22,104 +29,340 @@ import { ThemeToggle } from '../shared/theme-toggle';
         </div>
       </header>
 
+      <!-- hero -->
       <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-200/40 blur-3xl"></div>
-        <div class="relative mx-auto max-w-5xl px-5 pb-14 pt-16 text-center">
-          <span class="badge bg-brand-100 text-brand-700">منصة الدروس والاختبارات</span>
-          <h1 class="mx-auto mt-5 max-w-2xl text-4xl font-extrabold leading-[1.3] tracking-tight text-stone-900 md:text-5xl">
-            دروسك، اختباراتك، ونتايجك<br /><span class="text-brand-600">في مكان واحد</span>
-          </h1>
-          <p class="mx-auto mt-5 max-w-xl text-[15px] leading-8 text-stone-600">
-            اتفرج على شرح الدرس جوّا المنصة، حل الاختبار والواجب، وشوف درجتك ونموذج الإجابة على طول.
-          </p>
-          <div class="mt-8 flex justify-center">
-            <a routerLink="/login" class="btn-primary px-7 py-3.5 text-[15px]">ادخل بكودك</a>
-          </div>
+        <div class="pointer-events-none absolute -top-56 right-1/4 h-[520px] w-[760px] rounded-full bg-brand-200/45 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-24 top-40 h-[320px] w-[320px] rounded-full bg-brand-100/50 blur-3xl"></div>
 
-          <!-- mock lesson card -->
-          <div class="mx-auto mt-12 max-w-2xl rounded-[1.5rem] border border-stone-200 bg-white p-4 text-right shadow-xl shadow-stone-900/5">
-            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-              <div class="flex items-center gap-2 text-xs font-bold text-stone-500">
-                <span class="h-2.5 w-2.5 rounded-full bg-brand-500"></span> الدرس الأول · المتغيرات
-              </div>
-              <span class="badge bg-stone-100 text-stone-600">شرح بالفيديو</span>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pb-24 lg:pt-16">
+          <div class="animate-in">
+            <span class="badge bg-brand-100 text-brand-700">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span> منصة الدروس والاختبارات
+            </span>
+            <h1 class="mt-5 text-[2.1rem] font-extrabold leading-[1.28] tracking-tight text-stone-900 sm:text-[2.7rem]">
+              دروسك، اختباراتك،<br />
+              ونتايجك <span class="text-brand-600">في مكان واحد</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-[15px] leading-8 text-stone-600">
+              اتفرج على شرح الدرس جوّا المنصة، حل الاختبار والواجب، وسلّم مرة واحدة — درجتك ونموذج الإجابة بيظهروا على طول.
+              من غير تسجيل، ومن غير أي تطبيق تتحمّله.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a routerLink="/login" class="btn-primary px-6 py-3.5 text-[15px]">
+                ادخل بكودك
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg>
+              </a>
+              <a href="#tour" class="btn-ghost px-6 py-3.5 text-[15px]">شوف المنصة من جوّه</a>
             </div>
-            <div class="mt-3 aspect-video overflow-hidden rounded-xl bg-stone-900">
-              <div class="relative grid h-full place-items-center">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#fdba74_0%,transparent_45%),radial-gradient(circle_at_75%_70%,#ea580c_0%,transparent_40%)] opacity-40"></div>
-                <div class="relative grid h-14 w-14 place-items-center rounded-full bg-white/95 text-brand-600 shadow-lg">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+
+            <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-stone-200/70 pt-6">
+              @for (s of stats; track s.t) {
+                <div>
+                  <div class="text-[15px] font-extrabold text-stone-900">{{ s.t }}</div>
+                  <div class="mt-1 text-[11px] leading-5 text-stone-500">{{ s.d }}</div>
                 </div>
-              </div>
+              }
             </div>
-            <div class="mt-3 grid gap-2 sm:grid-cols-2">
-              <div class="flex items-center justify-between rounded-lg border border-stone-100 px-3 py-2 text-xs font-semibold">
-                <span>الاختبار</span><span class="badge bg-stone-100 text-stone-600">اختيار من متعدد</span>
+          </div>
+
+          <div class="relative animate-in">
+            <div class="overflow-hidden rounded-[1.4rem] border border-stone-200 bg-white shadow-2xl shadow-stone-900/10">
+              <div class="flex items-center gap-2 border-b border-stone-200/70 bg-stone-100 px-3.5 py-2.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
+                <span class="mx-auto rounded-md bg-white px-3 py-1 text-[10px] font-semibold text-stone-500" dir="ltr">elmoftah.vercel.app/student</span>
               </div>
-              <div class="flex items-center justify-between rounded-lg border border-stone-100 px-3 py-2 text-xs font-semibold">
-                <span>الواجب</span><span class="badge bg-stone-100 text-stone-600">اختيار من متعدد</span>
+              <img
+                src="/img/hero-quiz.webp"
+                width="1600"
+                height="788"
+                alt="شاشة الطالب جوّه الاختبار — الأسئلة والاختيارات وزر التسليم"
+                class="block w-full" />
+            </div>
+
+            <span class="absolute -top-3.5 right-4 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-lg shadow-brand-500/30">
+              <span class="h-1.5 w-1.5 rounded-full bg-white/90"></span> اختبار · اختيار من متعدد
+            </span>
+
+            <div class="absolute -bottom-6 left-3 flex items-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 shadow-xl shadow-stone-900/10">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <div class="text-right">
+                <div class="text-xs font-extrabold text-stone-900">٢ من ٣ صح</div>
+                <div class="text-[10px] text-stone-500">النتيجة ظهرت على طول</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="mx-auto max-w-5xl px-5 py-14">
-        <h2 class="text-center text-2xl font-extrabold tracking-tight text-stone-900">إزاي تستخدم المنصة</h2>
-        <div class="mt-8 grid gap-4 md:grid-cols-3">
-          @for (s of steps; track s.n) {
-            <div class="card p-6">
-              <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-sm font-extrabold text-white">{{ s.n }}</span>
-              <h3 class="mt-4 font-bold text-stone-900">{{ s.t }}</h3>
-              <p class="mt-1.5 text-sm leading-7 text-stone-600">{{ s.d }}</p>
-            </div>
-          }
+      <!-- how it works -->
+      <section id="how" class="scroll-mt-24 border-y border-stone-200/70 bg-white">
+        <div class="mx-auto max-w-6xl px-5 py-16">
+          <div class="text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">إزاي بتشتغل</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">من الكود لدرجتك في ٤ خطوات</h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-stone-600">
+              كل اللي محتاجه رقم موبايلك والكود اللي خدته من المدرس — والباقي على المنصة.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @for (s of steps; track s.n) {
+              <div class="relative rounded-2xl border border-stone-200/80 bg-[#fbfaf8] p-5 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
+                <span class="absolute left-4 top-4 text-[28px] font-extrabold leading-none text-stone-200">{{ s.n }}</span>
+                <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white">
+                  <span class="text-[15px]">{{ s.i }}</span>
+                </span>
+                <h3 class="mt-4 text-sm font-extrabold text-stone-900">{{ s.t }}</h3>
+                <p class="mt-1.5 text-[12px] leading-6 text-stone-600">{{ s.d }}</p>
+              </div>
+            }
+          </div>
         </div>
       </section>
 
-      <section class="border-y border-stone-200/70 bg-white">
-        <div class="mx-auto grid max-w-5xl gap-4 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
-          @for (f of features; track f.t) {
-            <div class="rounded-2xl border border-stone-200 p-5">
-              <div class="text-xl">{{ f.icon }}</div>
-              <h3 class="mt-3 text-sm font-bold text-stone-900">{{ f.t }}</h3>
-              <p class="mt-1 text-[13px] leading-6 text-stone-600">{{ f.d }}</p>
+      <!-- tour -->
+      <section id="tour" class="scroll-mt-24">
+        <div class="mx-auto max-w-6xl px-5 py-16">
+          <div class="text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">من جوّه المنصة</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">شوف المنصة قبل ما تدخل</h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-stone-600">
+              دي شاشات حقيقية من المنصة — نفس اللي هتشوفه بعد ما تدخل بكودك.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-2">
+            @for (c of tour; track c.t) {
+              <figure class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+                <div class="overflow-hidden border-b border-stone-200/70 bg-stone-100">
+                  <img [src]="c.img" [alt]="c.alt" loading="lazy" class="block w-full" />
+                </div>
+                <figcaption class="p-4">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[15px]">{{ c.i }}</span>
+                    <h3 class="text-sm font-extrabold text-stone-900">{{ c.t }}</h3>
+                  </div>
+                  <p class="mt-1.5 text-[12px] leading-6 text-stone-600">{{ c.d }}</p>
+                </figcaption>
+              </figure>
+            }
+          </div>
+
+          <div class="mt-5 grid items-center gap-6 overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-6 md:grid-cols-[1fr_auto] md:p-8">
+            <div>
+              <span class="badge bg-brand-100 text-brand-700">على الموبايل</span>
+              <h3 class="mt-3 text-lg font-extrabold text-stone-900">نفس التجربة من الموبايل</h3>
+              <p class="mt-2 max-w-lg text-[13px] leading-7 text-stone-600">
+                المنصة بتفتح من متصفح الموبايل زي الكمبيوتر — الدروس، الاختبار، والواجب، ونتيجتك على طول.
+              </p>
+              <div class="mt-4 grid gap-2 text-[12px] font-semibold text-stone-700 sm:grid-cols-2">
+                @for (f of mobile; track f) {
+                  <div class="flex items-center gap-2">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    {{ f }}
+                  </div>
+                }
+              </div>
             </div>
-          }
+            <div class="mx-auto w-[190px] shrink-0 rounded-[2rem] border-[6px] border-stone-900 bg-stone-900 shadow-xl shadow-stone-900/20">
+              <div class="overflow-hidden rounded-[1.5rem] bg-white">
+                <img src="/img/phone-quiz.webp" width="585" height="1266" alt="الاختبار على الموبايل" loading="lazy" class="block w-full" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="mx-auto max-w-5xl px-5 py-14">
-        <div class="relative overflow-hidden rounded-3xl bg-stone-900 px-8 py-12 text-center">
-          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,#ea580c_0%,transparent_45%),radial-gradient(circle_at_80%_80%,#f97316_0%,transparent_40%)] opacity-40"></div>
+      <!-- who -->
+      <section id="who" class="scroll-mt-24 border-y border-stone-200/70 bg-white">
+        <div class="mx-auto max-w-6xl px-5 py-16">
+          <div class="text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">الطالب والمدرس</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">المنصة شغّالة للاتنين</h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-stone-600">
+              الطالب بيدخل بكوده ويحل، والمدرس بيرفع الدروس ويبني الاختبارات ويتابع النتايج.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 lg:grid-cols-2">
+            @for (p of people; track p.t) {
+              <div class="rounded-2xl border border-stone-200/80 bg-[#fbfaf8] p-6">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white">
+                    <span class="text-base">{{ p.i }}</span>
+                  </span>
+                  <div>
+                    <h3 class="text-base font-extrabold text-stone-900">{{ p.t }}</h3>
+                    <p class="text-[11px] text-stone-500">{{ p.s }}</p>
+                  </div>
+                </div>
+                <ul class="mt-5 space-y-3">
+                  @for (f of p.f; track f) {
+                    <li class="flex items-start gap-2.5 text-[13px] leading-6 text-stone-700">
+                      <span class="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                      </span>
+                      {{ f }}
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- faq -->
+      <section id="faq" class="scroll-mt-24">
+        <div class="mx-auto max-w-3xl px-5 py-16">
+          <div class="text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">أسئلة شائعة</span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">كل اللي بيتسأل عنه</h2>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            @for (q of faq; track q.q) {
+              <details class="group rounded-2xl border border-stone-200/80 bg-white px-5 py-4 transition open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-stone-900">
+                  {{ q.q }}
+                  <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-100 text-stone-500 transition group-open:rotate-45 group-open:bg-brand-50 group-open:text-brand-600">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                </summary>
+                <p class="mt-3 text-[13px] leading-7 text-stone-600">{{ q.a }}</p>
+              </details>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- cta -->
+      <section class="mx-auto max-w-6xl px-5 pb-16">
+        <div class="relative overflow-hidden rounded-3xl bg-stone-900 px-6 py-12 text-center sm:px-12">
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,#f97316_0%,transparent_45%),radial-gradient(circle_at_82%_85%,#c2410c_0%,transparent_45%)] opacity-45"></div>
           <div class="relative">
-            <h2 class="text-2xl font-extrabold text-white">الكود معاك؟ يبقى جاهز</h2>
-            <p class="mx-auto mt-3 max-w-md text-sm leading-7 text-stone-300">ادخل برقم موبايلك والكود اللي خدته من المدرس.</p>
-            <a routerLink="/login" class="btn mt-6 bg-brand-500 px-6 py-3 text-white hover:bg-brand-600">دخول الطلاب</a>
+            <h2 class="text-2xl font-extrabold text-white sm:text-3xl">الكود معاك؟ يبقى جاهز</h2>
+            <p class="mx-auto mt-3 max-w-md text-sm leading-7 text-stone-300">
+              ادخل برقم موبايلك والكود اللي خدته من المدرس، وابدأ من أول درس.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a routerLink="/login" class="btn bg-brand-500 px-6 py-3 text-white hover:bg-brand-600">دخول الطلاب</a>
+              <a href="#tour" class="btn border border-white/15 bg-white/5 px-6 py-3 text-white hover:bg-white/10">شوف الشاشات</a>
+            </div>
           </div>
         </div>
       </section>
 
       <footer class="border-t border-stone-200/70">
-        <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-stone-500 sm:flex-row">
-          <span>المفتاح — منصة الدروس والاختبارات</span>
-          <a routerLink="/login" class="font-bold text-stone-600 hover:text-brand-600">دخول</a>
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-stone-500 sm:flex-row">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-7 w-7 place-items-center rounded-lg bg-brand-500 text-white">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 4l4 4"/></svg>
+            </span>
+            <span>المفتاح — منصة الدروس والاختبارات</span>
+          </div>
+          <div class="flex items-center gap-5 font-bold text-stone-600">
+            <a href="#tour" class="hover:text-brand-600">المنصة</a>
+            <a routerLink="/login" class="hover:text-brand-600">دخول الطلاب</a>
+          </div>
         </div>
       </footer>
     </div>
   `,
 })
 export class Landing {
-  steps = [
-    { n: 1, t: 'ادخل بكودك', d: 'رقم موبايلك والكود اللي خدته من المدرس — من غير تسجيل.' },
-    { n: 2, t: 'اتفرج على الدرس', d: 'فيديو الشرح شغال جوّا المنصة، تحتيه الاختبار والواجب.' },
-    { n: 3, t: 'حل وشوف نتيجتك', d: 'النتيجة بتظهر على طول مع نموذج الإجابة.' },
+  nav = [
+    { l: 'إزاي بتشتغل', h: '#how' },
+    { l: 'المنصة', h: '#tour' },
+    { l: 'للطالب والمدرس', h: '#who' },
+    { l: 'أسئلة', h: '#faq' },
   ];
 
-  features = [
-    { icon: '🎬', t: 'شرح بالفيديو', d: 'كل درس بفيديوه مجوّا المنصة.' },
-    { icon: '📝', t: 'اختبار وواجب', d: 'أسئلة اختيار من متعدد لكل درس.' },
-    { icon: '⚡', t: 'نتيجة فورية', d: 'درجتك ونموذج الإجابة بعد التسليم.' },
-    { icon: '📊', t: 'نتايحي', d: 'كل اللي حلّته ودرجاته في صفحة واحدة.' },
+  stats = [
+    { t: 'فيديو الشرح', d: 'جوّا كل درس' },
+    { t: 'اختبار + واجب', d: 'تصحيح تلقائي' },
+    { t: 'نتيجة فورية', d: 'مع نموذج الإجابة' },
+  ];
+
+  steps = [
+    { n: '01', i: '🔑', t: 'ادخل بكودك', d: 'رقم موبايلك والكود اللي خدته من المدرس — من غير تسجيل ولا SMS.' },
+    { n: '02', i: '🎬', t: 'اتفرج على الدرس', d: 'فيديو الشرح شغّال جوّا المنصة، وتحتيه الاختبار والواجب على طول.' },
+    { n: '03', i: '📝', t: 'حل وسلّم', d: 'اختار إجاباتك وسلّم مرة واحدة، والتصحيح بيحصل لوحده.' },
+    { n: '04', i: '📊', t: 'شوف نتيجتك', d: 'درجتك ونموذج الإجابة بيظهروا على طول، وكل نتايجك في صفحة «نتايحي».' },
+  ];
+
+  tour = [
+    {
+      i: '🎬',
+      t: 'صفحة الدرس',
+      d: 'فيديو الشرح + تاب للاختبار وتاب للواجب في نفس الصفحة.',
+      img: '/img/card-lesson.webp',
+      alt: 'صفحة الدرس — فيديو الشرح وتابات الاختبار والواجب',
+    },
+    {
+      i: '✅',
+      t: 'النتيجة ونموذج الإجابة',
+      d: 'درجتك، وإجابتك جنب الإجابة الصح سؤال بسؤال.',
+      img: '/img/card-result.webp',
+      alt: 'صفحة النتيجة — الدرجة ونموذج الإجابة',
+    },
+    {
+      i: '📚',
+      t: 'لوحة الطالب',
+      d: 'دروسك مرتّبة بالوحدات، ومع كل درس حالة الاختبار والواجب ودرجته.',
+      img: '/img/card-student.webp',
+      alt: 'لوحة الطالب — الدروس والوحدات وحالة كل درس',
+    },
+    {
+      i: '👩‍🏫',
+      t: 'لوحة المدرس',
+      d: 'آخر التسليمات، متوسط الدرجات، ونسبة الحل لكل درس.',
+      img: '/img/card-teacher.webp',
+      alt: 'لوحة المدرس — الإحصائيات وآخر التسليمات',
+    },
+  ];
+
+  mobile = ['فيديو الشرح جوّا المنصة', 'اختبار وواجب لكل درس', 'نتيجة فورية بعد التسليم', 'كل نتايجك في صفحة واحدة'];
+
+  people = [
+    {
+      i: '🎓',
+      t: 'للطالب',
+      s: 'من الكود للدرجة',
+      f: [
+        'دخول برقم الموبايل والكود — من غير تسجيل ولا SMS.',
+        'فيديو الشرح شغّال جوّا المنصة.',
+        'محاولة واحدة لكل اختبار وواجب، والتصحيح تلقائي.',
+        'درجتك ونموذج الإجابة بيظهروا بعد التسليم على طول.',
+        'كل اللي حلّته ودرجاته في صفحة «نتايحي».',
+      ],
+    },
+    {
+      i: '🧑‍🏫',
+      t: 'للمدرس',
+      s: 'دروسك وطلابك في لوحة واحدة',
+      f: [
+        'ارفع الدرس بلينك فيديو يوتيوب، ويتعرض جوّا المنصة.',
+        'اعمل اختبار وواجب بأسئلة اختيار من متعدد لكل درس.',
+        'أضف طلاب وكود دخول لكل واحد، ووقّف أي حساب وقت ما تحب.',
+        'تابع مين حل ومين لأ في كل درس.',
+        'شوف النتايج، متوسط كل طالب، وترتيب الطلاب.',
+      ],
+    },
+  ];
+
+  faq = [
+    { q: 'نسيت الكود بتاعي، أعمل إيه؟', a: 'الكود بتاخده من المدرس. كلّمه وهو يقدر يرجّعه لك أو يعملك كود جديد من لوحة الطلاب.' },
+    { q: 'أقدر أحل الاختبار أكتر من مرة؟', a: 'لأ، محاولة واحدة بس لكل اختبار وواجب — عشان كده راجع إجاباتك قبل ما تسلّم.' },
+    { q: 'النتيجة بتظهر إمتى؟', a: 'على طول بعد التسليم، ومعاها نموذج الإجابة عشان تعرف غلطت في إيه وتراجع الدرس.' },
+    { q: 'محتاج أحمّل تطبيق؟', a: 'لأ. المنصة بتفتح من المتصفح على الموبايل أو الكمبيوتر، بنفس التجربة.' },
+    { q: 'المدرس بيعمل إيه في المنصة؟', a: 'بيرفع الدروس، بيعمل اختبار وواجب لكل درس، وبيتابع مين حل ومين لأ ونتايج كل طالب.' },
   ];
 }
