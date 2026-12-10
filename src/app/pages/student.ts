@@ -127,17 +127,19 @@ type View = 'home' | 'lesson' | 'results';
                   </div>
                   <div class="mt-4 space-y-3">
                     @for (q of questions(); track q.id; let i = $index) {
-                      <div class="rounded-xl border p-3.5" [class]="res.answers[i] === q.correct ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'">
+                      <div class="rounded-xl border p-3.5" [class]="isRight(i, res) ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'">
                         <div class="text-sm font-bold text-stone-900">{{ i + 1 }}. {{ q.text }}</div>
                         <div class="mt-2 grid gap-1.5 text-xs sm:grid-cols-2">
                           <div class="rounded-lg bg-white px-2.5 py-1.5">
                             <span class="text-stone-500">إجابتك:</span>
-                            <span [class]="res.answers[i] === correct()[i] ? 'font-bold text-emerald-700' : 'font-bold text-red-700'">{{ q.choices[res.answers[i]] ?? 'مش جاوبت' }}</span>
+                            <span [class]="isRight(i, res) ? 'font-bold text-emerald-700' : 'font-bold text-red-700'">{{ q.choices[res.answers[i]] ?? 'مش جاوبت' }}</span>
                           </div>
-                          <div class="rounded-lg bg-white px-2.5 py-1.5">
-                            <span class="text-stone-500">الصح:</span>
-                            <span class="font-bold text-emerald-700">{{ q.choices[correct()[i]] }}</span>
-                          </div>
+                          @if (correct().length) {
+                            <div class="rounded-lg bg-white px-2.5 py-1.5">
+                              <span class="text-stone-500">الصح:</span>
+                              <span class="font-bold text-emerald-700">{{ q.choices[correct()[i]] }}</span>
+                            </div>
+                          }
                         </div>
                       </div>
                     }
@@ -291,6 +293,12 @@ export class StudentPage {
   resetAnswers() {
     const sub = this.lastResult();
     this.answers.set(sub ? [...sub.answers] : this.questions().map(() => -1));
+  }
+
+  isRight(i: number, res: Submission) {
+    const key = this.correct();
+    if (!key.length) return true;
+    return res.answers[i] === key[i];
   }
 
   pick(i: number, ci: number) {

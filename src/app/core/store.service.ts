@@ -135,9 +135,7 @@ export class Store {
             submittedAt: s.submitted_at,
           })),
         );
-        const keys: Record<string, number[]> = {};
-        for (const k of data.keys || []) keys[k.id] = k.correct;
-        this.keys.set(keys);
+        this.keys.set(data.keys || {});
       } else {
         const data = await this.api('teacher-data');
         this.teacher.set(data.teacher);
@@ -198,6 +196,9 @@ export class Store {
         body: JSON.stringify({ lessonId, kind, answers }),
       });
       await this.refresh();
+      if (data.key) {
+        this.keys.set({ ...this.keys(), [`${lessonId}|${kind}`]: data.key.map((k: any) => k.correct) });
+      }
       return true;
     } catch {
       await this.refresh();

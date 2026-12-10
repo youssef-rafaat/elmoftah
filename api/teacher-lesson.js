@@ -24,6 +24,8 @@ module.exports = async (req, res) => {
 
     if (action === 'delete') {
       if (!lessonId) return json(res, 400, { error: 'missing' });
+      await sb(`submissions?lesson_id=eq.${lessonId}`, { method: 'DELETE', prefer: 'return=minimal' });
+      await sb(`questions?lesson_id=eq.${lessonId}`, { method: 'DELETE', prefer: 'return=minimal' });
       await sb(`lessons?id=eq.${lessonId}`, { method: 'DELETE', prefer: 'return=minimal' });
       return json(res, 200, { ok: true });
     }

@@ -42,6 +42,9 @@ const makeCode = () =>
               </div>
             </div>
           </div>
+          @if (err()) {
+            <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-[11px] font-bold text-red-700">{{ err() }}</p>
+          }
           <div class="mt-4 flex gap-2">
             <button class="btn-primary" [disabled]="!canAdd()" [class.opacity-50]="!canAdd()" (click)="add()">إضافة</button>
             <button class="btn-ghost" (click)="showForm.set(false)">إلغاء</button>
@@ -124,14 +127,21 @@ export class TStudents {
     return this.store.submissions().filter((s) => s.studentId === id).length;
   }
 
-  add() {
-    this.store.addStudent({
+  err = signal('');
+
+  async add() {
+    this.err.set('');
+    const res = await this.store.addStudent({
       name: this.name.trim(),
       phone: this.phone.trim(),
       code: this.code.trim().toUpperCase(),
       grade: this.grade.trim() || this.store.teacher().grade,
       active: true,
     });
+    if (!res.ok) {
+      this.err.set(res.error || 'مش عارفين نضيف الطالب.');
+      return;
+    }
     this.name = '';
     this.phone = '';
     this.grade = '';

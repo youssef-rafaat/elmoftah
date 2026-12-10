@@ -57,7 +57,7 @@ const blankQuestion = (): Question => ({ id: uid('q'), text: '', choices: ['', '
             <button class="text-xs font-bold text-stone-500 hover:text-brand-600" (click)="editing.set(null)">→ رجوع للدروس</button>
             <h1 class="mt-2 text-2xl font-extrabold tracking-tight">{{ isNew() ? 'درس جديد' : 'تعديل الدرس' }}</h1>
           </div>
-          <button class="btn-primary" [class.opacity-50]="!valid()" [disabled]="!valid()" (click)="save()">حفظ الدرس</button>
+          <button class="btn-primary" [class.opacity-50]="!valid() || saving()" [disabled]="!valid() || saving()" (click)="save()">{{ saving() ? 'بيتحفظ…' : 'حفظ الدرس' }}</button>
         </div>
 
         <div class="mt-5 grid gap-4 lg:grid-cols-3">
@@ -146,6 +146,7 @@ export class TLessons {
   store = inject(Store);
   editing = signal<Lesson | null>(null);
   isNew = signal(false);
+  saving = signal(false);
   videoInput = '';
   draft: Lesson = this.blank();
 
@@ -197,10 +198,19 @@ export class TLessons {
     this.editing.set(this.draft);
   }
 
-  save() {
+  async save() {
     this.draft.youtubeId = this.parseId(this.videoInput) || this.draft.youtubeId;
-    this.store.saveLesson({ ...this.draft });
-    this.editing.set(null);
+    const payload: Lesson = {
+      ...this.draft,
+      id: this.isNew() ? `new-${Date.now()}` : this.draft.id,
+    };
+    this.saving.set(true);
+    try {
+      await this.store.saveLesson(payload);
+      this.editing.set(null);
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   remove(l: Lesson) {

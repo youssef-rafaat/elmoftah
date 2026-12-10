@@ -11,6 +11,20 @@ module.exports = async (req, res) => {
       sb(`submissions?student_id=eq.${session.sid}&select=id,lesson_id,kind,answers,score,total,submitted_at`),
     ]);
 
+    // Correct answers are only revealed for lessons the student has already submitted.
+    const keys = {};
+    const done = [...new Set((subs || []).map((s) => `${s.lesson_id}|${s.kind}`))];
+    if (done.length) {
+      const ids = [...new Set((subs || []).map((s) => s.lesson_id))];
+      const kq = await sb(
+        `questions?select=id,lesson_id,kind,correct&order=position.asc&lesson_id=in.(${ids.join(',')})`,
+      );
+      for (const d of done) {
+        const [lid, kind] = d.split('|');
+        keys[d] = kq.filter((q) => q.lesson_id === lid && q.kind === kind).map((q) => q.correct);
+      }
+    }
+
     const t = teachers[0] || {};
     const teacher = {
       name: t.name || '',
@@ -41,7 +55,7 @@ module.exports = async (req, res) => {
       homework: (byLesson[l.id] || []).filter((q) => q.kind === 'homework').map(({ id, text, choices }) => ({ id, text, choices })),
     }));
 
-    json(res, 200, { teacher, lessons: mapped, submissions: subs || [] });
+    json(res, 200, { teacher, lessons: mapped, submissions: subs || [], keys });
   } catch (e) {
     json(res, 500, { error: 'server', detail: String(e.message || e) });
   }
