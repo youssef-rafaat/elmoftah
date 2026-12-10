@@ -5,9 +5,9 @@ import { TeacherPage } from './pages/teacher';
 import { StudentPage } from './pages/student';
 
 export const routes: Routes = [
-  { path: '', component: Landing, title: 'منهاج — منصة المدرس والطالب' },
-  { path: 'login', component: Login, title: 'دخول · منهاج' },
-  { path: 'teacher', component: TeacherPage, title: 'لوحة المدرس · منهاج' },
-  { path: 'student', component: StudentPage, title: 'دروس الطالب · منهاج' },
+  { path: '', component: Landing, title: 'المفتاح — منصة الدروس والاختبارات' },
+  { path: 'login', component: Login, title: 'دخول · المفتاح' },
+  { path: 'teacher', component: TeacherPage, title: 'لوحة المدرس · المفتاح' },
+  { path: 'student', component: StudentPage, title: 'دروس الطالب · المفتاح' },
   { path: '**', redirectTo: '' },
 ];

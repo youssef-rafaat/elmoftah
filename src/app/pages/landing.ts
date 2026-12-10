@@ -38,7 +38,7 @@ import { RouterLink } from '@angular/router';
               <div class="flex items-center gap-2 text-xs font-bold text-stone-500">
                 <span class="h-2.5 w-2.5 rounded-full bg-brand-500"></span> الدرس الأول · المتغيرات
               </div>
-              <span class="badge bg-emerald-50 text-emerald-700">تم الحل</span>
+              <span class="badge bg-stone-100 text-stone-600">شرح بالفيديو</span>
             </div>
             <div class="mt-3 aspect-video overflow-hidden rounded-xl bg-stone-900">
               <div class="relative grid h-full place-items-center">
@@ -50,10 +50,10 @@ import { RouterLink } from '@angular/router';
             </div>
             <div class="mt-3 grid gap-2 sm:grid-cols-2">
               <div class="flex items-center justify-between rounded-lg border border-stone-100 px-3 py-2 text-xs font-semibold">
-                <span>الاختبار</span><span class="badge bg-emerald-50 text-emerald-700">٢ من ٢</span>
+                <span>الاختبار</span><span class="badge bg-stone-100 text-stone-600">اختيار من متعدد</span>
               </div>
               <div class="flex items-center justify-between rounded-lg border border-stone-100 px-3 py-2 text-xs font-semibold">
-                <span>الواجب</span><span class="badge bg-amber-50 text-amber-700">١ من ٢</span>
+                <span>الواجب</span><span class="badge bg-stone-100 text-stone-600">اختيار من متعدد</span>
               </div>
             </div>
           </div>
