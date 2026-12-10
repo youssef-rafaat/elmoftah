@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
             <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white shadow-sm shadow-brand-500/30">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14"/><path d="M9 19v-8h6v8"/></svg>
             </span>
-            <span class="text-lg font-extrabold tracking-tight">منهاج</span>
+            <span class="text-lg font-extrabold tracking-tight">المفتاح</span>
           </a>
           <nav class="hidden items-center gap-7 text-sm font-semibold text-stone-600 md:flex">
             <a href="#features" class="hover:text-brand-600">المزايا</a>
@@ -167,7 +167,7 @@ import { RouterLink } from '@angular/router';
 
       <footer class="border-t border-stone-200/70">
         <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-7 text-xs text-stone-500 sm:flex-row">
-          <span>منهاج — منصة تعليمية للمدرس والطالب</span>
+          <span>المفتاح — منصة تعليمية للمدرس والطالب</span>
           <span>نسخة تجريبية · البيانات محفوظة على جهازك</span>
         </div>
       </footer>

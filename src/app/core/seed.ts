@@ -11,7 +11,7 @@ export const seedTeacher: Teacher = {
   subject: 'الفيزياء',
   grade: 'الثالث الثانوي',
   phone: '01001234567',
-  platformName: 'منهاج',
+  platformName: 'المفتاح',
 };
 
 const names: [string, string, string][] = [

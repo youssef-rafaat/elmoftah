@@ -14,7 +14,7 @@ import { Store } from '../core/store.service';
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14"/><path d="M9 19v-8h6v8"/></svg>
           </span>
-          <span class="text-lg font-extrabold">منهاج</span>
+          <span class="text-lg font-extrabold">المفتاح</span>
         </a>
 
         <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">ادخل على المنصة</h1>
