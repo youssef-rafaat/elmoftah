@@ -23,6 +23,10 @@ import { ThemeToggle } from '../shared/theme-toggle';
         <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">ادخل على المنصة</h1>
         <p class="mt-2 text-sm text-stone-600">الطالب يدخل برقمه والكود اللي خده من المدرس.</p>
 
+        <p class="mt-3 rounded-lg bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-600">
+          للتجربة: رقم <span dir="ltr">01000000001</span> والكود <span dir="ltr">DEMO01</span>
+        </p>
+
         <div class="mt-8 max-w-md">
           @if (mode() === 'student') {
             <label class="label">رقم الموبايل</label>
