@@ -43,7 +43,9 @@ module.exports = async (req, res) => {
     if (id && !String(id).startsWith('new-')) {
       await sb(`lessons?id=eq.${id}`, { method: 'PATCH', prefer: 'return=minimal', body: row });
     } else {
-      const created = await sb('lessons', { method: 'POST', body: { ...row, position: Date.now() } });
+      const ex = await sb('lessons?select=position&order=position.desc&limit=1');
+      const nextPos = ((ex && ex[0] && ex[0].position) || 0) + 1;
+      const created = await sb('lessons', { method: 'POST', body: { ...row, position: nextPos } });
       id = created[0].id;
     }
 
