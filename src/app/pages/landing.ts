@@ -67,32 +67,27 @@ import { ThemeToggle } from '../shared/theme-toggle';
           </div>
 
           <div class="relative animate-in">
-            <div class="overflow-hidden rounded-[1.4rem] border border-stone-200 bg-white shadow-2xl shadow-stone-900/10">
-              <div class="flex items-center gap-2 border-b border-stone-200/70 bg-stone-100 px-3.5 py-2.5">
-                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
-                <span class="mx-auto rounded-md bg-white px-3 py-1 text-[10px] font-semibold text-stone-500" dir="ltr">elmoftah.vercel.app/student</span>
-              </div>
+            <div class="overflow-hidden rounded-[1.6rem] bg-white shadow-2xl shadow-stone-900/15 ring-1 ring-stone-900/5">
               <img
-                src="/img/hero-quiz.webp"
+                src="/img/hero-classroom.webp"
                 width="1600"
-                height="788"
-                alt="شاشة الطالب جوّه الاختبار — الأسئلة والاختيارات وزر التسليم"
-                class="block w-full" />
+                height="1200"
+                alt="مدرس واقف بين طلبة في قاعة مضيئة، كل واحد شغّال على لابتوبه"
+                class="block w-full object-cover" />
             </div>
 
-            <span class="absolute -top-3.5 right-4 inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-lg shadow-brand-500/30">
-              <span class="h-1.5 w-1.5 rounded-full bg-white/90"></span> اختبار · اختيار من متعدد
+            <span class="absolute -top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-extrabold text-stone-900 shadow-lg shadow-amber-500/30">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              شرح بالفيديو لكل درس
             </span>
 
-            <div class="absolute -bottom-6 left-3 flex items-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 shadow-xl shadow-stone-900/10">
+            <div class="absolute -bottom-6 right-3 flex items-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 shadow-xl shadow-stone-900/10">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-emerald-600">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
               </span>
               <div class="text-right">
-                <div class="text-xs font-extrabold text-stone-900">٢ من ٣ صح</div>
-                <div class="text-[10px] text-stone-500">النتيجة ظهرت على طول</div>
+                <div class="text-xs font-extrabold text-stone-900">تصحيح فوري للاختبار والواجب</div>
+                <div class="text-[10px] text-stone-500">بتشوف إجابتك والإجابة الصح لكل سؤال</div>
               </div>
             </div>
           </div>
@@ -136,9 +131,11 @@ import { ThemeToggle } from '../shared/theme-toggle';
             </p>
           </div>
 
-          <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <div class="mt-10 grid items-start gap-5 md:grid-cols-2">
             @for (c of tour; track c.t) {
-              <figure class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5">
+              <figure
+                class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5"
+                [class.md:col-span-2]="c.wide">
                 <div class="overflow-hidden border-b border-stone-200/70 bg-stone-100">
                   <img [src]="c.img" [alt]="c.alt" loading="lazy" class="block w-full" />
                 </div>
@@ -298,7 +295,15 @@ export class Landing {
     { n: '04', i: '📊', t: 'شوف نتيجتك', d: 'درجتك ونموذج الإجابة بيظهروا على طول، وكل نتايجك في صفحة «نتايحي».' },
   ];
 
-  tour = [
+  tour: { i: string; t: string; d: string; img: string; alt: string; wide?: boolean }[] = [
+    {
+      i: '📝',
+      t: 'الاختبار والواجب',
+      d: 'سؤال وراه اختيارات، وزر تسليم واحد — والتصحيح بيحصل لوحده على طول.',
+      img: '/img/hero-quiz.webp',
+      alt: 'شاشة الطالب جوّه الاختبار — الأسئلة والاختيارات وزر التسليم',
+      wide: true,
+    },
     {
       i: '📈',
       t: 'نتايحي',
