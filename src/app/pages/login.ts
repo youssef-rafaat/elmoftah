@@ -32,7 +32,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
             @if (error()) {
               <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{{ error() }}</p>
             }
-            <button class="btn-primary mt-5 w-full py-3" [disabled]="busy()" [class.opacity-60]="busy()" (click)="submit()">
+            <button class="btn-primary mt-5 w-full py-3" [disabled]="busy() || !phone.trim() || !code.trim()" [class.opacity-60]="busy() || !phone.trim() || !code.trim()" (click)="submit()">
               {{ busy() ? 'بيدخل…' : 'دخول' }}
             </button>
             <button class="mt-4 w-full text-center text-[11px] font-bold text-stone-400 hover:text-stone-700" (click)="switchMode('teacher')">
@@ -44,7 +44,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
             @if (error()) {
               <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{{ error() }}</p>
             }
-            <button class="btn-dark mt-5 w-full py-3" [disabled]="busy()" [class.opacity-60]="busy()" (click)="submitTeacher()">
+            <button class="btn-dark mt-5 w-full py-3" [disabled]="busy() || !password.trim()" [class.opacity-60]="busy() || !password.trim()" (click)="submitTeacher()">
               {{ busy() ? 'بيدخل…' : 'دخول لوحة المدرس' }}
             </button>
             <button class="mt-4 w-full text-center text-[11px] font-bold text-stone-400 hover:text-stone-700" (click)="switchMode('student')">
@@ -93,6 +93,10 @@ export class Login {
 
   async submit() {
     if (this.busy()) return;
+    if (!this.phone.trim() || !this.code.trim()) {
+      this.error.set('اكتب رقم موبايلك والكود اللي خدته من المدرس.');
+      return;
+    }
     this.error.set('');
     this.busy.set(true);
     const res = await this.store.loginStudent(this.phone, this.code);
@@ -106,6 +110,10 @@ export class Login {
 
   async submitTeacher() {
     if (this.busy()) return;
+    if (!this.password.trim()) {
+      this.error.set('اكتب باسورد المدرس.');
+      return;
+    }
     this.error.set('');
     this.busy.set(true);
     const res = await this.store.loginTeacher(this.password);
