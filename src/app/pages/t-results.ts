@@ -73,7 +73,7 @@ import { Store } from '../core/store.service';
               <tr class="border-t border-stone-100">
                 <td class="px-4 py-3 font-bold text-stone-900">{{ a.name }}</td>
                 <td class="px-4 py-3 text-xs text-stone-600">{{ a.count }}</td>
-                <td class="px-4 py-3 text-xs text-stone-600">{{ a.score }} / {{ a.total }}</td>
+                <td class="px-4 py-3 text-xs text-stone-600">{{ a.score }} من {{ a.total }}</td>
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-2">
                     <div class="h-1.5 w-20 overflow-hidden rounded-full bg-stone-100">
