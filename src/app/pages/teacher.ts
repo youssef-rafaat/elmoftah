@@ -134,7 +134,11 @@ export class TeacherPage {
   tab = signal<Tab>('dash');
 
   constructor() {
-    if (this.store.session()?.role !== 'teacher') this.router.navigateByUrl('/login');
+    if (this.store.role() !== 'teacher') {
+      this.router.navigateByUrl('/login');
+      return;
+    }
+    this.store.refresh();
   }
 
   tabs: { k: Tab; l: string; i: string }[] = [

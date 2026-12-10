@@ -132,11 +132,11 @@ type View = 'home' | 'lesson' | 'results';
                         <div class="mt-2 grid gap-1.5 text-xs sm:grid-cols-2">
                           <div class="rounded-lg bg-white px-2.5 py-1.5">
                             <span class="text-stone-500">إجابتك:</span>
-                            <span [class]="res.answers[i] === q.correct ? 'font-bold text-emerald-700' : 'font-bold text-red-700'">{{ q.choices[res.answers[i]] ?? 'مش جاوبت' }}</span>
+                            <span [class]="res.answers[i] === correct()[i] ? 'font-bold text-emerald-700' : 'font-bold text-red-700'">{{ q.choices[res.answers[i]] ?? 'مش جاوبت' }}</span>
                           </div>
                           <div class="rounded-lg bg-white px-2.5 py-1.5">
                             <span class="text-stone-500">الصح:</span>
-                            <span class="font-bold text-emerald-700">{{ q.choices[q.correct] }}</span>
+                            <span class="font-bold text-emerald-700">{{ q.choices[correct()[i]] }}</span>
                           </div>
                         </div>
                       </div>
@@ -212,12 +212,15 @@ export class StudentPage {
   tab = signal<'quiz' | 'homework'>('quiz');
   current = signal<Lesson | null>(null);
   answers = signal<number[]>([]);
+  saving = signal(false);
   student = this.store.currentStudent;
 
   constructor() {
-    if (this.store.session()?.role !== 'student' || !this.store.currentStudent()) {
+    if (this.store.role() !== 'student') {
       this.router.navigateByUrl('/login');
+      return;
     }
+    this.store.refresh();
   }
 
   tabs = [
@@ -266,6 +269,11 @@ export class StudentPage {
     return qs.length > 0 && this.answers().filter((a) => a >= 0).length === qs.length;
   });
 
+  correct = computed<number[]>(() => {
+    const l = this.current();
+    return l ? this.store.correctFor(l.id, this.tab()) : [];
+  });
+
   lastResult = computed<Submission | null>(() => {
     const l = this.current();
     const st = this.student();
@@ -291,11 +299,12 @@ export class StudentPage {
     this.answers.set(next);
   }
 
-  submit() {
+  async submit() {
     const l = this.current();
-    if (!l) return;
-    const res = this.store.submit(l.id, this.tab(), this.answers());
-    if (!res) return;
+    if (!l || this.saving()) return;
+    this.saving.set(true);
+    await this.store.submit(l.id, this.tab(), this.answers());
+    this.saving.set(false);
   }
 
   badgeClass(l: Lesson, kind: 'quiz' | 'homework') {

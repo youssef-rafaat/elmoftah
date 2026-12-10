@@ -45,11 +45,9 @@ import { Store } from '../core/store.service';
       </div>
 
       <div class="card mt-4 p-5">
-        <h2 class="text-sm font-extrabold">بيانات النسخة التجريبية</h2>
-        <p class="mt-1 text-xs leading-6 text-stone-600">
-          النسخة دي بتحفظ البيانات على جهازك (localStorage). ترجيع البيانات بيمسح كل اللي ضفته ويرجّع الدروس والطلاب الأصليين.
-        </p>
-        <button class="btn mt-3 border border-red-200 bg-red-50 text-red-700 hover:bg-red-100" (click)="reset()">ترجيع البيانات الأصلية</button>
+        <h2 class="text-sm font-extrabold">الجلسة</h2>
+        <p class="mt-1 text-xs leading-6 text-stone-600">البيانات كلها محفوظة على السيرفر (Supabase).</p>
+        <button class="btn-ghost mt-3" (click)="logout()">خروج من لوحة المدرس</button>
       </div>
     </div>
   `,
@@ -60,15 +58,14 @@ export class TSettings {
   saved = signal(false);
   f = { ...this.store.teacher() };
 
-  save() {
-    this.store.updateTeacher(this.f);
+  async save() {
+    await this.store.saveTeacher(this.f);
     this.saved.set(true);
     setTimeout(() => this.saved.set(false), 2000);
   }
 
-  reset() {
-    if (!confirm('ترجّع البيانات الأصلية وتمسح اللي ضفته؟')) return;
-    this.store.reset();
-    this.router.navigateByUrl('/teacher');
+  logout() {
+    this.store.logout();
+    this.router.navigateByUrl('/');
   }
 }
