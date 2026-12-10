@@ -5,12 +5,13 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { Lesson, Question, Submission } from '../core/models';
 import { Store } from '../core/store.service';
+import { ThemeToggle } from '../shared/theme-toggle';
 
 type View = 'home' | 'lesson' | 'results';
 
 @Component({
   selector: 'app-student',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, ThemeToggle],
   template: `
     <div class="min-h-screen bg-[#fbfaf8]">
       <header class="sticky top-0 z-30 border-b border-stone-200/70 bg-white/90 backdrop-blur">
@@ -29,6 +30,7 @@ type View = 'home' | 'lesson' | 'results';
               <div class="text-xs font-bold">{{ student()?.name }}</div>
               <div class="text-[11px] text-stone-500" dir="ltr">{{ student()?.phone }}</div>
             </div>
+            <app-theme-toggle />
             <button class="btn-ghost !px-3 !py-2 text-xs" (click)="logout()">خروج</button>
           </div>
         </div>

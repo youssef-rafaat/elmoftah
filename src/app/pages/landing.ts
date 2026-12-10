@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeToggle } from '../shared/theme-toggle';
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink],
+  imports: [RouterLink, ThemeToggle],
   template: `
     <div class="min-h-screen bg-[#fbfaf8]">
       <header class="sticky top-0 z-30 border-b border-stone-200/70 bg-[#fbfaf8]/85 backdrop-blur">
@@ -14,7 +15,10 @@ import { RouterLink } from '@angular/router';
             </span>
             <span class="text-lg font-extrabold tracking-tight">المفتاح</span>
           </a>
-          <a routerLink="/login" class="btn-primary">دخول الطلاب</a>
+          <div class="flex items-center gap-2">
+            <app-theme-toggle />
+            <a routerLink="/login" class="btn-primary">دخول الطلاب</a>
+          </div>
         </div>
       </header>
 

@@ -2,19 +2,23 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Store } from '../core/store.service';
+import { ThemeToggle } from '../shared/theme-toggle';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, ThemeToggle],
   template: `
     <div class="grid min-h-screen lg:grid-cols-2">
       <div class="flex flex-col justify-center px-6 py-12 sm:px-14">
-        <a routerLink="/" class="mb-10 inline-flex items-center gap-2.5 self-start">
+        <div class="mb-10 flex items-center justify-between">
+        <a routerLink="/" class="inline-flex items-center gap-2.5 self-start">
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-white">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 4l4 4"/></svg>
           </span>
           <span class="text-lg font-extrabold">المفتاح</span>
         </a>
+        <app-theme-toggle />
+        </div>
 
         <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">ادخل على المنصة</h1>
         <p class="mt-2 text-sm text-stone-600">الطالب يدخل برقمه والكود اللي خده من المدرس.</p>

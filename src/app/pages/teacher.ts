@@ -5,12 +5,13 @@ import { TLessons } from './t-lessons';
 import { TStudents } from './t-students';
 import { TResults } from './t-results';
 import { TSettings } from './t-settings';
+import { ThemeToggle } from '../shared/theme-toggle';
 
 type Tab = 'dash' | 'lessons' | 'students' | 'results' | 'settings';
 
 @Component({
   selector: 'app-teacher',
-  imports: [TLessons, TStudents, TResults, TSettings],
+  imports: [TLessons, TStudents, TResults, TSettings, ThemeToggle],
   template: `
     <div class="min-h-screen bg-[#fbfaf8] lg:flex">
       <!-- sidebar -->
@@ -25,7 +26,10 @@ type Tab = 'dash' | 'lessons' | 'students' | 'results' | 'settings';
               <div class="text-[11px] text-stone-500">{{ store.teacher().name }}</div>
             </div>
           </div>
-          <button class="text-[11px] font-bold text-stone-500 hover:text-brand-600 lg:hidden" (click)="logout()">خروج</button>
+          <div class="flex items-center gap-2">
+            <app-theme-toggle />
+            <button class="text-[11px] font-bold text-stone-500 hover:text-brand-600 lg:hidden" (click)="logout()">خروج</button>
+          </div>
         </div>
 
         <nav class="flex gap-1 overflow-x-auto px-3 pb-3 lg:mt-2 lg:flex-col lg:overflow-visible lg:px-3">
