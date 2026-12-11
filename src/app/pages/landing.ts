@@ -69,16 +69,16 @@ import { ThemeToggle } from '../shared/theme-toggle';
           <div class="relative animate-in">
             <div class="overflow-hidden rounded-[1.6rem] bg-white shadow-2xl shadow-stone-900/15 ring-1 ring-stone-900/5">
               <img
-                src="/img/hero-classroom.webp"
-                width="1600"
-                height="1200"
-                alt="مدرس واقف بين طلبة في قاعة مضيئة، كل واحد شغّال على لابتوبه"
-                class="block w-full object-cover" />
+                src="/img/shot-student.webp"
+                width="1400"
+                height="544"
+                alt="لوحة الطالب جوّا منصة المفتاح — الدروس والوحدات وحالة كل درس"
+                class="block w-full" />
             </div>
 
             <span class="absolute -top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-extrabold text-stone-900 shadow-lg shadow-amber-500/30">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              شرح بالفيديو لكل درس
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              شاشة حقيقية من جوّه المنصة
             </span>
 
             <div class="absolute -bottom-6 right-3 flex items-center gap-2.5 rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 shadow-xl shadow-stone-900/10">
@@ -300,7 +300,7 @@ export class Landing {
       i: '📝',
       t: 'الاختبار والواجب',
       d: 'سؤال وراه اختيارات، وزر تسليم واحد — والتصحيح بيحصل لوحده على طول.',
-      img: '/img/hero-quiz.webp',
+      img: '/img/shot-quiz.webp',
       alt: 'شاشة الطالب جوّه الاختبار — الأسئلة والاختيارات وزر التسليم',
       wide: true,
     },
@@ -308,21 +308,21 @@ export class Landing {
       i: '📈',
       t: 'نتايحي',
       d: 'كل اللي حلّته — الدرس، النوع، الدرجة، والتاريخ — في صفحة واحدة.',
-      img: '/img/card-results.webp',
+      img: '/img/shot-results.webp',
       alt: 'صفحة نتايحي — جدول بكل الاختبارات والواجبات ودرجاتها',
     },
     {
       i: '✅',
       t: 'النتيجة ونموذج الإجابة',
       d: 'درجتك، وإجابتك جنب الإجابة الصح سؤال بسؤال.',
-      img: '/img/card-result.webp',
+      img: '/img/shot-result.webp',
       alt: 'صفحة النتيجة — الدرجة ونموذج الإجابة',
     },
     {
       i: '📚',
       t: 'لوحة الطالب',
       d: 'دروسك مرتّبة بالوحدات، ومع كل درس حالة الاختبار والواجب ودرجته.',
-      img: '/img/card-student.webp',
+      img: '/img/shot-student.webp',
       alt: 'لوحة الطالب — الدروس والوحدات وحالة كل درس',
     },
     {
