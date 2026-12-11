@@ -67,13 +67,13 @@ import { ThemeToggle } from '../shared/theme-toggle';
           </div>
 
           <div class="relative animate-in">
-            <div class="overflow-hidden rounded-[1.6rem] bg-white shadow-2xl shadow-stone-900/15 ring-1 ring-stone-900/5">
+            <div class="min-w-0 overflow-hidden rounded-[1.6rem] bg-white shadow-2xl shadow-stone-900/15 ring-1 ring-stone-900/5">
               <img
                 src="/img/shot-hero.webp"
                 width="1200"
                 height="679"
                 alt="لوحة الطالب جوّا منصة المفتاح — الدروس والوحدات وحالة كل درس"
-                class="block w-full" />
+                class="block h-auto w-full max-w-full" />
             </div>
 
             <span class="absolute -top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-extrabold text-stone-900 shadow-lg shadow-amber-500/30">
@@ -137,7 +137,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
                 class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/5"
                 [class.md:col-span-2]="c.wide">
                 <div class="overflow-hidden border-b border-stone-200/70 bg-stone-100">
-                  <img [src]="c.img" [alt]="c.alt" loading="lazy" class="block w-full" />
+                  <img [src]="c.img" [alt]="c.alt" loading="lazy" class="block h-auto w-full max-w-full" />
                 </div>
                 <figcaption class="p-4">
                   <div class="flex items-center gap-2">
@@ -170,7 +170,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
             </div>
             <div class="mx-auto w-[190px] shrink-0 rounded-[2rem] border-[6px] border-stone-900 bg-stone-900 shadow-xl shadow-stone-900/20">
               <div class="overflow-hidden rounded-[1.5rem] bg-white">
-                <img src="/img/phone-quiz.webp" width="585" height="1266" alt="الاختبار على الموبايل" loading="lazy" class="block w-full" />
+                <img src="/img/phone-quiz.webp" width="585" height="1266" alt="الاختبار على الموبايل" loading="lazy" class="block h-auto w-full max-w-full" />
               </div>
             </div>
           </div>
