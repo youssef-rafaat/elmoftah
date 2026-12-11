@@ -70,8 +70,8 @@ import { ThemeToggle } from '../shared/theme-toggle';
             <div class="min-w-0 overflow-hidden rounded-[1.6rem] bg-white shadow-2xl shadow-stone-900/15 ring-1 ring-stone-900/5">
               <img
                 src="/img/shot-hero.webp"
-                width="1200"
-                height="679"
+                width="1100"
+                height="825"
                 alt="لوحة الطالب جوّا منصة المفتاح — الدروس والوحدات وحالة كل درس"
                 class="block h-auto w-full max-w-full" />
             </div>
